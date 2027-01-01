@@ -1,0 +1,13 @@
+# Sports server settings. The top-3 scorers count stays in scorers.py,
+# because the nba_top_scorers description the model reads says "three".
+
+llm:                          # the chat agent
+  model: gemini-3.8-flash
+  temperature: 0
+
+mcp:
+  timeout_seconds: 30         # how long the chat agent waits for the server
+
+espn:
+  timeout_seconds: 20         # how long to wait for ESPN's player averages
+  cache_seconds: 600          # how long the top scorers are kept before ESPN is asked again

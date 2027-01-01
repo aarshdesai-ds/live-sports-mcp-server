@@ -48,7 +48,12 @@ def test_a_teams_three_best_scorers_come_first():
     answer = scorers.top_scorers("brooklyn")
     assert (answer["status"], answer["team"], answer["team_games"]) == ("success", "Brooklyn Nets", 33)
     assert [player["name"] for player in answer["players"]] == ["First", "Second", "Third"]
-    assert answer["players"][1] == {"name": "Second", "team": "Nets", "games_played": 20, "average_points": 15.0}
+    assert answer["players"][1] == {
+        "name": "Second",
+        "team": "Nets",
+        "games_played": 20,
+        "average_points": 15.0,
+    }
 
 
 def test_an_unclear_team_is_an_error():

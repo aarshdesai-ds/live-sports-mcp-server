@@ -7,7 +7,9 @@ from google.adk.tools.mcp_tool import McpToolset, StdioConnectionParams
 from google.genai import types
 from mcp import StdioServerParameters
 
-MODEL = "gemini-3.8-flash"
+from sports_server.utils.config import config as app_config
+
+MODEL = app_config["llm"]["model"]
 
 CHAT_RULES = """You answer questions about this season's Premier League and NBA teams.
 
@@ -30,17 +32,15 @@ sports_tools = McpToolset(
             command=sys.executable,
             args=["-m", "sports_server.server"],
         ),
-        timeout=30,
+        timeout=app_config["mcp"]["timeout_seconds"],
     )
 )
 
 root_agent = Agent(
-    name = "sports_agent",
-    model = MODEL,
-    description = "Answers questions about soccer and the NBA.",
-    instruction = CHAT_RULES,
-    tools = [sports_tools],
-    generate_content_config = types.GenerateContentConfig(
-        temperature = 0
-    ),
+    name="sports_agent",
+    model=MODEL,
+    description="Answers questions about soccer and the NBA.",
+    instruction=CHAT_RULES,
+    tools=[sports_tools],
+    generate_content_config=types.GenerateContentConfig(temperature=app_config["llm"]["temperature"]),
 )
