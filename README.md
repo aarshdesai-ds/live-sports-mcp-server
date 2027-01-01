@@ -112,14 +112,16 @@ live-sports-mcp-server/
 │
 ├── README.md
 ├── pyproject.toml               # Package settings: name, dependencies, pytest and ruff config
+├── config.yaml                  # Model, temperature, MCP and ESPN timeouts, scorer cache time
 ├── .env                         # Not committed: the Gemini API key, for the chat agent only
 │
 ├── src/sports_server/            # The installable package: import sports_server
 │   ├── server.py                # The MCP server: adds all nine tools
 │   ├── scorers.py               # Each NBA team's top scorers
-│   └── agents/chat/agent.py     # The chat agent
+│   ├── agents/chat/agent.py     # The chat agent
+│   └── utils/config.py          # Reads config.yaml
 │
-└── tests/                       # 9 offline tests in 3 files
+└── tests/                       # 13 offline tests in 4 files
 ```
 
 | Part | Lines (rounded) |
@@ -205,19 +207,20 @@ Use the full path to the Python in your virtual environment, because that is whe
 
 ## Testing
 
-**9 tests pass in about five seconds**, with no downloads, no real model calls and no API key.
+**13 tests pass in about five seconds**, with no downloads, no real model calls and no API key.
 
 | Area | Tests |
 |---|---|
 | Server, asked through an MCP client | 5 |
 | Top scorers | 2 |
 | Chat agent, including one against the real server | 2 |
+| Settings read from `config.yaml` | 4 |
 
 ```powershell
 python -m pytest
 ```
 
-**The tests were tested too.** 5 bugs were planted one at a time in copies of the code, and the tests caught all 5. These rounds were run by hand and are not part of the repository.
+**The tests were tested too.** 5 bugs were planted one at a time in copies of the code, and the first 9 tests caught all 5. These rounds were run by hand and are not part of the repository.
 
 ---
 
