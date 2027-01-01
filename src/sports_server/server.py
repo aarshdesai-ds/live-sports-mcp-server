@@ -1,10 +1,10 @@
 """An MCP server with live soccer and NBA tools."""
 
 from fastmcp import FastMCP
-
 from match_predictor import games as soccer
 from nba_predictor import games as nba
 from nba_predictor import injuries
+
 from sports_server import scorers
 
 INSTRUCTIONS = """Live facts about Premier League and NBA teams this season.

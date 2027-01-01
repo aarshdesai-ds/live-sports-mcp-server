@@ -1,10 +1,10 @@
 """Each NBA team's top scorers, from ESPN."""
 
-from cachetools.func import ttl_cache
 import httpx
-
+from cachetools.func import ttl_cache
 from nba_predictor.games import all_games
 from nba_predictor.injuries import AVERAGES_PARAMS, AVERAGES_URL
+
 from sports_server.utils.config import config as app_config
 
 TOP = 3
