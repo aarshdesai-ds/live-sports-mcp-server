@@ -5,6 +5,7 @@ from fastmcp import FastMCP
 from match_predictor import games as soccer
 from nba_predictor import games as nba
 from nba_predictor import injuries
+from sports_server import scorers
 
 INSTRUCTIONS = """Live facts about Premier League and NBA teams this season.
 
@@ -24,6 +25,7 @@ mcp.tool(nba.recent_games, name = "nba_recent_games")
 mcp.tool(nba.season_record, name = "nba_season_record")
 mcp.tool(nba.rest_days, name = "nba_rest_days")
 mcp.tool(injuries.missing_players, name = "nba_missing_players")
+mcp.tool(scorers.top_scorers, name = "nba_top_scorers")
 
 @mcp.tool
 def soccer_next_games() -> dict:

@@ -33,6 +33,7 @@ def test_every_tool_says_which_sport_it_is_for():
         "nba_season_record",
         "nba_rest_days",
         "nba_missing_players",
+        "nba_top_scorers",
         "soccer_next_games",
         "nba_next_games",
     } == set(found)
