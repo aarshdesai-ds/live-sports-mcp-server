@@ -1,0 +1,28 @@
+# The soccer and NBA tools come from match_predictor and nba_predictor, the
+# folders next to this one. They aren't on PyPI, so install them from there.
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sports-server"
+version = "0.1.0"
+description = "An MCP server with live soccer and NBA tools"
+requires-python = ">=3.11"
+dependencies = [
+    "fastmcp",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 110
