@@ -1,0 +1,55 @@
+# Runs ruff and the offline tests on every push to main and every pull request.
+# The server's tools come from two other repositories, so CI checks them out
+# next to this one and installs them in the same order as the README.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      # Set in Settings > Secrets and variables > Actions. The offline tests
+      # don't call the model; this is here for the llm tests.
+      GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: live-sports-mcp-server
+
+      - uses: actions/checkout@v4
+        with:
+          repository: aarshdesai-ds/premier-league-debate-agents
+          path: premier-league-debate-agents
+
+      - uses: actions/checkout@v4
+        with:
+          repository: aarshdesai-ds/nba-specialist-agents
+          path: nba-specialist-agents
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install the three packages
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ./premier-league-debate-agents
+          python -m pip install -e ./nba-specialist-agents
+          python -m pip install -e "./live-sports-mcp-server[dev]"
+
+      - name: Lint
+        working-directory: live-sports-mcp-server
+        run: ruff check .
+
+      - name: Check formatting
+        working-directory: live-sports-mcp-server
+        run: ruff format --check .
+
+      - name: Offline tests
+        working-directory: live-sports-mcp-server
+        run: python -m pytest -m "not llm"

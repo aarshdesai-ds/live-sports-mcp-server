@@ -111,6 +111,7 @@ If a team's name isn't clear, the answer is an error with the names to choose fr
 live-sports-mcp-server/
 │
 ├── README.md
+├── .github/workflows/ci.yml     # GitHub runs ruff and the offline tests on every push
 ├── pyproject.toml               # Package settings: name, dependencies, pytest and ruff config
 ├── config.yaml                  # Model, temperature, MCP and ESPN timeouts, scorer cache time
 ├── .env                         # Not committed: the Gemini API key, for the chat agent only
@@ -217,8 +218,19 @@ Use the full path to the Python in your virtual environment, because that is whe
 | Settings read from `config.yaml` | 4 |
 
 ```powershell
-python -m pytest
+python -m pytest -m "not llm"
 ```
+
+`-m "not llm"` skips any test marked `llm`, which would call Gemini. None are marked yet, so today it runs all 13.
+
+Before pushing, the same checks GitHub runs:
+
+```powershell
+ruff check .
+ruff format --check .
+```
+
+**CI:** every push to `main` and every pull request runs these checks on GitHub (`.github/workflows/ci.yml`). It also checks out `premier-league-debate-agents` and `nba-specialist-agents` and installs them first, so a change in either repository that breaks the server turns this CI red. `GOOGLE_API_KEY` comes from the repository secret, never from a file.
 
 **The tests were tested too.** 5 bugs were planted one at a time in copies of the code, and the first 9 tests caught all 5. These rounds were run by hand and are not part of the repository.
 
