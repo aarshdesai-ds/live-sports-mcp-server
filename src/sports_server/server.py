@@ -25,6 +25,27 @@ mcp.tool(nba.season_record, name = "nba_season_record")
 mcp.tool(nba.rest_days, name = "nba_rest_days")
 mcp.tool(injuries.missing_players, name = "nba_missing_players")
 
+@mcp.tool
+def soccer_next_games() -> dict:
+    """Get the next Premier League games that haven't started yet.
+
+    Returns:
+        The games, each with the kickoff time in the UK and both teams.
+    """
+    return {"status": "success", "games": soccer.upcoming_games()}
+
+@mcp.tool
+def nba_next_games() -> dict:
+    """Get the NBA games on the next game day that haven't started yet.
+
+    Returns:
+        The games, each with the tip-off time and date in New York, and
+        both teams.
+    """
+    games = nba.upcoming_games()
+    next_day = [game for game in games if game['date'] == games[0]['date']]
+    return {"status": "success", "games": next_day}
+
 if __name__ == "__main__":
     mcp.run(show_banner=False)
 
