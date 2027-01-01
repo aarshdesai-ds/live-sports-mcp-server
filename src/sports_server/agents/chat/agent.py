@@ -37,12 +37,10 @@ sports_tools = McpToolset(
 )
 
 root_agent = Agent(
-    name = "sports_agent",
-    model = MODEL,
-    description = "Answers questions about soccer and the NBA.",
-    instruction = CHAT_RULES,
-    tools = [sports_tools],
-    generate_content_config = types.GenerateContentConfig(
-        temperature = app_config["llm"]["temperature"]
-    ),
+    name="sports_agent",
+    model=MODEL,
+    description="Answers questions about soccer and the NBA.",
+    instruction=CHAT_RULES,
+    tools=[sports_tools],
+    generate_content_config=types.GenerateContentConfig(temperature=app_config["llm"]["temperature"]),
 )
