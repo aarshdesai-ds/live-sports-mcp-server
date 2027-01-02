@@ -66,7 +66,7 @@ players, so check nba_missing_players to see who is out. Source: ESPN.
 mcp = FastMCP(name="sports", instructions=INSTRUCTIONS)
 
 mcp.tool(soccer.recent_games, name="soccer_recent_games", description=SOCCER_RECENT)
-mcp.tool(soccer.season_record, name="soccer_season_record", description= SOCCER_RECORD)
+mcp.tool(soccer.season_record, name="soccer_season_record", description=SOCCER_RECORD)
 mcp.tool(nba.recent_games, name="nba_recent_games", description=NBA_RECENT)
 mcp.tool(nba.season_record, name="nba_season_record", description=NBA_RECORD)
 mcp.tool(nba.rest_days, name="nba_rest_days", description=NBA_REST)
@@ -78,6 +78,8 @@ mcp.tool(scorers.top_scorers, name="nba_top_scorers", description=NBA_SCORERS)
 def soccer_next_games() -> dict:
     """Get the next Premier League games that haven't started yet.
 
+    Kickoff times are in UK time. Source: football-data.co.uk.
+
     Returns:
         The games, each with the kickoff time in the UK and both teams.
     """
@@ -87,6 +89,9 @@ def soccer_next_games() -> dict:
 @mcp.tool
 def nba_next_games() -> dict:
     """Get the NBA games on the next game day that haven't started yet.
+
+    Tip-off times are in New York time. Only looks at games in the
+    current month. Source: ESPN.
 
     Returns:
         The games, each with the tip-off time and date in New York, and
