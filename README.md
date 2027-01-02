@@ -16,7 +16,7 @@ An MCP server that gives AI apps **nine live tools** for the Premier League and 
 | A question its tools couldn't answer | The agent **said so** instead of guessing |
 | The same question after one new tool | **All 5 teams right**, plus one marked as doubtful |
 | 24 tool calls at once | **6.4 seconds** |
-| Automated tests | **9 passing**, with 0 calls to a real model |
+| Automated tests | **13 passing**, with 0 calls to a real model |
 
 ---
 
