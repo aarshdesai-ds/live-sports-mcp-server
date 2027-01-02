@@ -67,17 +67,22 @@ This server makes those tools available through the **Model Context Protocol (MC
 
 ### The tools
 
-| Tool | What it returns |
-|---|---|
-| `soccer_recent_games(team)` | A Premier League team's last five games, with expected goals (xG) |
-| `soccer_season_record(team)` | Its record and average xG, at home and away |
-| `soccer_next_games()` | The next games that haven't started |
-| `nba_recent_games(team)` | An NBA team's last ten games |
-| `nba_season_record(team)` | Its record and average margin, at home and away |
-| `nba_rest_days(team)` | Its days off before the next game, and its games in the last 7 days |
-| `nba_missing_players(team)` | Injured and resting players, top scorers first |
-| `nba_top_scorers(team)` | Its three best scorers, whether or not they are injured |
-| `nba_next_games()` | The games on the next game day that haven't started |
+| Tool | What it returns | Code |
+|---|---|---|
+| `soccer_recent_games(team)` | A Premier League team's last five games, with expected goals (xG) | [`match_predictor/games.py`](https://github.com/aarshdesai-ds/premier-league-debate-agents/blob/main/src/match_predictor/games.py) |
+| `soccer_season_record(team)` | Its record and average xG, at home and away | [`match_predictor/games.py`](https://github.com/aarshdesai-ds/premier-league-debate-agents/blob/main/src/match_predictor/games.py) |
+| `soccer_next_games()` | The next games that haven't started | [`server.py`](src/sports_server/server.py), [`match_predictor/games.py`](https://github.com/aarshdesai-ds/premier-league-debate-agents/blob/main/src/match_predictor/games.py) |
+| `nba_recent_games(team)` | An NBA team's last ten games | [`nba_predictor/games.py`](https://github.com/aarshdesai-ds/nba-specialist-agents/blob/main/src/nba_predictor/games.py) |
+| `nba_season_record(team)` | Its record and average margin, at home and away | [`nba_predictor/games.py`](https://github.com/aarshdesai-ds/nba-specialist-agents/blob/main/src/nba_predictor/games.py) |
+| `nba_rest_days(team)` | Its days off before the next game, and its games in the last 7 days | [`nba_predictor/games.py`](https://github.com/aarshdesai-ds/nba-specialist-agents/blob/main/src/nba_predictor/games.py) |
+| `nba_missing_players(team)` | Injured and resting players, top scorers first | [`nba_predictor/injuries.py`](https://github.com/aarshdesai-ds/nba-specialist-agents/blob/main/src/nba_predictor/injuries.py) |
+| `nba_top_scorers(team)` | Its three best scorers, whether or not they are injured | [`scorers.py`](src/sports_server/scorers.py) |
+| `nba_next_games()` | The games on the next game day that haven't started | [`server.py`](src/sports_server/server.py), [`nba_predictor/games.py`](https://github.com/aarshdesai-ds/nba-specialist-agents/blob/main/src/nba_predictor/games.py) |
+
+**An AI app that connects to this server sees only each tool's name, description, inputs and answers, not its code.** To read how a tool works, follow its link in the Code column. Six of the nine tools are written in two other repositories, and the two `next_games` tools use their code too:
+
+- **Soccer tools:** [premier-league-debate-agents](https://github.com/aarshdesai-ds/premier-league-debate-agents)
+- **NBA tools:** [nba-specialist-agents](https://github.com/aarshdesai-ds/nba-specialist-agents), except `nba_top_scorers`, which is written here
 
 If a team's name isn't clear, the answer is an error with the names to choose from, so the model can correct itself.
 
